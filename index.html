@@ -5,101 +5,127 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biomedical Engineering | University of Zimbabwe</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f8faff;
-            color: #333;
-            margin: 0;
-            padding: 0;
+        :root {
+            --bg: #eef6ff;
+            --card: #ffffff;
+            --text: #1f3349;
+            --muted: #4e657d;
+            --accent: #006bb3;
+            --accent-soft: #d7ecff;
+            --radius: 14px;
         }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(140deg, #f3f9ff 0%, #edf6ff 50%, #f8fcff 100%);
+            color: var(--text);
+            margin: 0;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
         header {
             text-align: center;
-            background-color: #004080;
-            color: white;
-            padding: 20px 10px;
-        }
-        nav {
-            text-align: center;
-            background-color: #e6f0ff;
-            padding: 10px 0;
-        }
-        nav a {
-            color: #004080;
-            text-decoration: none;
-            margin: 0 15px;
-            font-weight: bold;
-        }
-        nav a:hover {
-            text-decoration: underline;
-        }
-        main {
-            max-width: 800px;
-            margin: 30px auto;
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-        img {
-            display: block;
-            margin: 0 auto 20px;
-            width: 400px;
-            height: 350px;
-            object-fit: cover;
-            border-radius: 8px;
-        }
-        footer {
-            text-align: center;
-            font-size: 14px;
-            color: #666;
-            padding: 15px;
-            border-top: 1px solid #ddd;
-            background: #f5f8ff;
+            background: linear-gradient(110deg, #004c91, #3b7dc5);
+            color: #fff;
+            padding: 24px 12px;
+            box-shadow: 0 6px 18px rgba(0, 72, 122, 0.2);
+            border-bottom: 2px solid rgba(255,255,255,0.25);
         }
 
-        .dark-mode {
-            background-color: #121212;
-            color: #f0f0f0;
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            letter-spacing: 0.03em;
         }
 
-        .dark-mode header { background-color: #1b1b1b; color: #e0e0e0; }
-        .dark-mode nav { background-color: #1a1a1a; }
-        .dark-mode main { background: #1d1d1d; box-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        header p {
+            margin: 8px 0 0;
+            font-size: 1rem;
+            opacity: 0.92;
+        }
 
-        .site-nav {
+        nav.site-nav {
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #e6f0ff;
             flex-wrap: wrap;
             gap: 10px;
+            padding: 12px;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(7px);
+            border-bottom: 1px solid rgba(15,46,79,0.12);
         }
 
-        #menu-toggle {
-            background: #004080;
-            color: white;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        .nav-links {
+        nav .nav-links {
             display: flex;
-            gap: 14px;
-        }
-
-        .nav-links a {
-            color: #004080;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .nav-open .nav-links {
-            display: flex;
-            flex-direction: column;
+            gap: 18px;
             align-items: center;
-            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        nav .nav-links a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        nav .nav-links a:hover {
+            color: #004e8f;
+            transform: translateY(-1px);
+        }
+
+        #menu-toggle,
+        .button-row button,
+        form button {
+            font: inherit;
+            font-weight: 700;
+            border: 1px solid var(--accent);
+            background: #ffffff;
+            color: var(--accent);
+            border-radius: 999px;
+            cursor: pointer;
+            padding: 10px 16px;
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        #menu-toggle:hover,
+        .button-row button:hover,
+        form button:hover {
+            background: var(--accent-soft);
+            box-shadow: 0 7px 14px rgba(0, 99, 169, 0.2);
+            transform: translateY(-1px);
+        }
+
+        main {
+            width: min(96%, 900px);
+            margin: 24px auto 30px;
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: 0 14px 30px rgba(51, 72, 96, 0.18);
+            padding: 28px;
+        }
+
+        img {
+            display: block;
+            margin: 0 auto 24px;
+            width: min(75%, 580px);
+            max-height: 360px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            border: 2px solid rgba(0, 108, 179, 0.12);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #003f74;
+            font-size: 1.6rem;
         }
 
         .button-row {
@@ -107,21 +133,68 @@
             justify-content: center;
             gap: 12px;
             flex-wrap: wrap;
-            margin: 20px 0;
+            margin: 20px 0 16px;
         }
 
-        .button-row button {
-            cursor: pointer;
-            padding: 8px 12px;
-            border-radius: 5px;
-            border: 1px solid #004080;
-            background: #fff;
-            color: #004080;
+        .message-box {
+            text-align: center;
+            font-weight: 700;
+            color: var(--muted);
+            background: #eef7ff;
+            border: 1px solid #bee2ff;
+            border-radius: 10px;
+            padding: 10px 12px;
         }
 
         .highlighted {
-            background-color: #ecf7ff;
+            background-color: #eef9ff;
             transition: background-color 0.35s ease;
+            border: 1px dashed #0097e7;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 14px;
+            color: #3d5870;
+            padding: 16px;
+            border-top: 1px solid rgba(0,0,0,0.08);
+            background: rgba(255,255,255,0.8);
+        }
+
+        .dark-mode {
+            background: #0f1722;
+            color: #e6ecf5;
+        }
+
+        .dark-mode header {
+            background: linear-gradient(110deg, #0b2f4f, #20466b);
+            color: #f4f7fb;
+        }
+
+        .dark-mode nav.site-nav {
+            background: rgba(18, 25, 44, 0.9);
+        }
+
+        .dark-mode main {
+            background: #192635;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .dark-mode footer {
+            background: rgba(16, 25, 37, 0.95);
+            color: #9eb2c8;
+        }
+
+        @media (max-width: 720px) {
+            header h1 { font-size: 1.6rem; }
+            main { padding: 20px; }
+            .nav-links { gap: 12px; }
+            #menu-toggle { padding: 8px 11px; }
+        }
+
+        @media (max-width: 520px) {
+            .button-row, .nav-links { flex-direction: column; align-items: center; }
+            nav.site-nav { gap: 8px; }
         }
     </style>
 </head>
@@ -148,7 +221,7 @@
             <button id="update-text-btn">Personalize greeting</button>
             <button id="theme-btn">Toggle light/dark mode</button>
         </div>
-        <p id="message-area" style="font-weight: bold; text-align:center;">Click a button to see JavaScript in action.</p>
+        <p id="message-area" class="message-box">Click a button to see JavaScript in action.</p>
         <p>
             The Biomedical Engineering program at the University of Zimbabwe integrates 
             engineering principles with medical and biological sciences to improve healthcare 

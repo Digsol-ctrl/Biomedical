@@ -5,143 +5,160 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Biomedical Engineering</title>
   <style>
+    :root {
+      --bg: #eef6ff;
+      --card: #ffffff;
+      --text: #1f3349;
+      --muted: #4e657d;
+      --accent: #006bb3;
+      --accent-soft: #d7ecff;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: Arial, sans-serif;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       margin: 0;
       padding: 0;
-      background: #f4faff;
-      color: #222;
+      background: linear-gradient(140deg, #f3f9ff 0%, #eef6ff 55%, #f8fcff 100%);
+      color: var(--text);
+      min-height: 100vh;
     }
 
     header {
-      background-color: #0077b6;
-      color: white;
       text-align: center;
-      padding: 20px;
+      padding: 24px 12px;
+      background: linear-gradient(110deg, #004c91, #3b7dc5);
+      color: white;
+      box-shadow: 0 6px 16px rgba(0, 72, 122, 0.18);
+      border-bottom: 1px solid rgba(255,255,255,0.25);
     }
+
+    header h1 { margin: 0; font-size: 1.9rem; }
 
     img {
       display: block;
       margin: 20px auto;
-      width: 90%;
-      max-width: 400px;
-      border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: min(90%, 620px);
+      max-width: 420px;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 18px rgba(19,67,103,0.18);
+      border: 2px solid rgba(0, 91, 150, 0.13);
     }
 
     main {
-      padding: 20px;
-      max-width: 900px;
-      margin: auto;
+      width: min(96%, 920px);
+      margin: 22px auto;
+      padding: 26px;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 14px 30px rgba(51, 72, 96, 0.18);
     }
 
-    h1, h2 {
-      text-align: center;
-      color: #005b96;
-    }
+    h2 { text-align:center; color: #003f74; }
 
-    p {
-      line-height: 1.6;
-      text-align: center;
-    }
+    p { line-height:1.6; text-align:center; margin: 10px 0; }
 
-    ul {
-      list-style: none;
-      padding: 0;
-    }
+    ul { list-style: none; padding: 0; margin: 12px 0; }
 
     li {
-      background: #e8f4fa;
+      background: #f0f8ff;
       margin: 8px 0;
-      padding: 10px;
-      border-radius: 8px;
+      padding: 12px;
+      border-radius: 10px;
       text-align: center;
+      border: 1px solid rgba(0,107,179,0.18);
     }
 
-    nav {
+    nav.site-nav {
       display: flex;
+      align-items: center;
       justify-content: center;
-      align-items: center;
-      background: #023e8a;
-      padding: 10px;
-      flex-wrap: wrap;
       gap: 10px;
+      padding: 12px;
+      flex-wrap: wrap;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(5px);
+      border-top: 1px solid rgba(0,0,0,0.07);
     }
 
-    #menu-toggle {
-      background: #ffffff;
-      color: #023e8a;
-      border: none;
-      padding: 8px 12px;
-      border-radius: 5px;
-      cursor: pointer;
-      font-weight: bold;
-    }
+    .nav-links { display:flex; gap:17px; flex-wrap:wrap; justify-content:center; }
+    .nav-links a { color: var(--accent); text-decoration:none; font-weight:700; }
+    .nav-links a:hover { color: #004e8f; transform: translateY(-1px); }
 
-    .nav-links {
-      display: flex;
-      gap: 15px;
-    }
-
-    .nav-links a {
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    .site-nav.nav-open .nav-links {
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
+    #menu-toggle { border-radius: 999px; }
 
     .button-row {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin: 20px 0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:18px;
     }
 
-    .button-row button {
-      cursor: pointer;
-      padding: 8px 12px;
-      border-radius: 5px;
-      border: 1px solid #005b96;
+    .button-row button { border-radius: 999px; }
+
+    form.contact-form {
+      margin: 20px auto;
+      max-width: 720px;
+      background: #f6fbff;
+      border: 1px solid rgba(0,107,179,0.2);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 10px 20px rgba(25, 68, 102, 0.12);
+    }
+
+    form.contact-form h2 { margin-top: 0; }
+
+    label {
+      display:block;
+      font-weight: 600;
+      margin-top: 14px;
+      color: #234f77;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #aacde5;
+      border-radius: 8px;
       background: #fff;
-      color: #005b96;
-      font-weight: bold;
+      margin-top: 6px;
+      font: inherit;
     }
 
-    .dark-mode {
-      background: #121212;
-      color: #f1f1f1;
+    .message-box {
+      text-align: center;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #eef7ff;
+      border: 1px solid #bee2ff;
     }
 
-    .dark-mode header { background-color: #101010; color: #f1f1f1; }
-    .dark-mode main { background: #1e1e1e; }
-    .dark-mode footer { background: #101010; }
-
-    nav a:hover {
-      text-decoration: underline;
-    }
+    .highlighted { background-color:#eef9ff; border:1px dashed #0097e7; }
 
     footer {
-      text-align: center;
-      background: #0077b6;
-      color: white;
-      padding: 15px;
-      margin-top: 20px;
+      text-align:center;
+      padding: 16px;
+      background: rgba(255,255,255,0.8);
+      color: #3d5870;
+      border-top: 1px solid rgba(0,0,0,0.08);
+      margin-top: 18px;
     }
 
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 1.5rem;
-      }
-      nav a {
-        margin: 5px;
-        font-size: 0.9rem;
-      }
+    @media (max-width: 680px) {
+      header h1 { font-size:1.5rem; }
+      main { padding:20px; }
+      .nav-links { gap: 10px; }
+    }
+
+    @media (max-width: 520px) {
+      .button-row, .nav-links { flex-direction: column; }
+      nav.site-nav { gap: 7px; }
     }
   </style>
 </head>
@@ -201,7 +218,7 @@
       <button id="theme-btn">Toggle light/dark mode</button>
     </div>
 
-    <p id="message-area" style="text-align: center; font-weight: 700;">Try the form and UI buttons above.</p>
+    <p id="message-area" class="message-box">Try the form and UI buttons above.</p>
 
   </main>
 
