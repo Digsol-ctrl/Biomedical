@@ -61,17 +61,66 @@
     nav {
       display: flex;
       justify-content: center;
+      align-items: center;
       background: #023e8a;
       padding: 10px;
       flex-wrap: wrap;
+      gap: 10px;
     }
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 8px 15px;
+    #menu-toggle {
+      background: #ffffff;
+      color: #023e8a;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
       font-weight: bold;
     }
+
+    .nav-links {
+      display: flex;
+      gap: 15px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .site-nav.nav-open .nav-links {
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+
+    .button-row button {
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #005b96;
+      background: #fff;
+      color: #005b96;
+      font-weight: bold;
+    }
+
+    .dark-mode {
+      background: #121212;
+      color: #f1f1f1;
+    }
+
+    .dark-mode header { background-color: #101010; color: #f1f1f1; }
+    .dark-mode main { background: #1e1e1e; }
+    .dark-mode footer { background: #101010; }
 
     nav a:hover {
       text-decoration: underline;
@@ -104,6 +153,15 @@
 
   <img src="PIC3.jpg" alt="Biomedical Engineering Image">
 
+  <nav class="site-nav" id="navbar">
+    <button id="menu-toggle">☰ Menu</button>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
   <main>
     <p>
       Biomedical Engineering is a field that combines engineering, biology, and medicine 
@@ -120,18 +178,38 @@
       <li><strong>Postal Address:</strong> P.O. Box MP 167, Mt Pleasant, Harare, Zimbabwe</li>
       <li><strong>Telephone:</strong> +263 (0)242 303211 / +263 (0)242 303240</li>
     </ul>
-  </main>
 
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </nav>
+    <form id="contact-form" class="contact-form" novalidate>
+      <h2>Send a Message</h2>
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="message">Message:</label>
+      <textarea id="message" name="message" rows="4" required></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <p id="form-message" style="text-align:center; font-weight:bold;"></p>
+
+    <div class="button-row">
+      <button id="color-btn">Change background tone</button>
+      <button id="update-text-btn">Personalize greeting</button>
+      <button id="theme-btn">Toggle light/dark mode</button>
+    </div>
+
+    <p id="message-area" style="text-align: center; font-weight: 700;">Try the form and UI buttons above.</p>
+
+  </main>
 
   <footer>
     <p>THANK YOU FOR YOUR SUPPORT</p>
     <p>&copy; 2025 University of Zimbabwe – Biomedical Engineering Department</p>
   </footer>
 
+  <script src="scripts.js" defer></script>
 </body>
 </html>

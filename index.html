@@ -56,6 +56,73 @@
             border-top: 1px solid #ddd;
             background: #f5f8ff;
         }
+
+        .dark-mode {
+            background-color: #121212;
+            color: #f0f0f0;
+        }
+
+        .dark-mode header { background-color: #1b1b1b; color: #e0e0e0; }
+        .dark-mode nav { background-color: #1a1a1a; }
+        .dark-mode main { background: #1d1d1d; box-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+
+        .site-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #e6f0ff;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        #menu-toggle {
+            background: #004080;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 14px;
+        }
+
+        .nav-links a {
+            color: #004080;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-open .nav-links {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .button-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .button-row button {
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: 1px solid #004080;
+            background: #fff;
+            color: #004080;
+        }
+
+        .highlighted {
+            background-color: #ecf7ff;
+            transition: background-color 0.35s ease;
+        }
     </style>
 </head>
 <body>
@@ -64,15 +131,24 @@
         <p>University of Zimbabwe</p>
     </header>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
+    <nav class="site-nav">
+        <button id="menu-toggle" aria-expanded="false">☰ Menu</button>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
     </nav>
 
     <main>
         <img src="PIC1.jpg" alt="Biomedical Engineering Lab">
-        <h2>Welcome to Biomedical Engineering</h2>
+        <h2 id="welcome-heading">Welcome to Biomedical Engineering</h2>
+        <div class="button-row">
+            <button id="color-btn">Change background tone</button>
+            <button id="update-text-btn">Personalize greeting</button>
+            <button id="theme-btn">Toggle light/dark mode</button>
+        </div>
+        <p id="message-area" style="font-weight: bold; text-align:center;">Click a button to see JavaScript in action.</p>
         <p>
             The Biomedical Engineering program at the University of Zimbabwe integrates 
             engineering principles with medical and biological sciences to improve healthcare 
@@ -88,5 +164,7 @@
     <footer>
         &copy; 2025 University of Zimbabwe - Biomedical Engineering Department
     </footer>
+
+    <script src="scripts.js" defer></script>
 </body>
 </html>
